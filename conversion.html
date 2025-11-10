@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unit Conversions</title>
+<style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .box { margin-bottom: 30px; padding: 15px; border: 1px solid #ccc; width: 300px; }
+</style>
+</head>
+<body>
+
+<h2>Unit Conversion Tool</h2>
+
+<div class="box">
+    <h3>Celsius ↔ Fahrenheit</h3>
+    <input type="number" id="celsius" placeholder="Celsius"> 
+    <button onclick="toF()">Convert to Fahrenheit</button><br><br>
+
+    <input type="number" id="fahrenheit" placeholder="Fahrenheit">
+    <button onclick="toC()">Convert to Celsius</button>
+
+    <p id="resultCF"></p>
+</div>
+
+<div class="box">
+    <h3>Meters ↔ Feet</h3>
+    <input type="number" id="meters" placeholder="Meters">
+    <button onclick="toFeet()">Convert to Feet</button><br><br>
+
+    <input type="number" id="feet" placeholder="Feet">
+    <button onclick="toMeters()">Convert to Meters</button>
+
+    <p id="resultMF"></p>
+</div>
+
+<script>
+function toF() {
+    let c = parseFloat(document.getElementById("celsius").value);
+    document.getElementById("resultCF").innerHTML = c + "°C = " + ((c * 9/5) + 32).toFixed(2) + "°F";
+}
+function toC() {
+    let f = parseFloat(document.getElementById("fahrenheit").value);
+    document.getElementById("resultCF").innerHTML = f + "°F = " + ((f - 32) * 5/9).toFixed(2) + "°C";
+}
+function toFeet() {
+    let m = parseFloat(document.getElementById("meters").value);
+    document.getElementById("resultMF").innerHTML = m + " m = " + (m * 3.28084).toFixed(2) + " ft";
+}
+function toMeters() {
+    let f = parseFloat(document.getElementById("feet").value);
+    document.getElementById("resultMF").innerHTML = f + " ft = " + (f / 3.28084).toFixed(2) + " m";
+}
+</script>
+
+</body>
+</html>

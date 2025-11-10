@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Loop Calculations</title>
+<style>
+    body { font-family: Arial; padding: 20px; }
+</style>
+</head>
+<body>
+
+<h2>Loop Calculations</h2>
+
+<label>Enter N:</label>
+<input type="number" id="num"><br><br>
+<button onclick="calculate()">Compute</button>
+
+<p id="factorial"></p>
+<p id="sum"></p>
+<p id="average"></p>
+
+<script>
+function calculate() {
+    let n = parseInt(document.getElementById("num").value);
+
+    // factorial (while loop)
+    let f = 1, i = 1;
+    while (i <= n) {
+        f *= i;
+        i++;
+    }
+
+    // sum (do while)
+    let s = 0, j = 1;
+    do {
+        s += j;
+        j++;
+    } while (j <= n);
+
+    // average (for loop)
+    let total = 0;
+    for (let k = 1; k <= n; k++) {
+        total += k;
+    }
+    let avg = total / n;
+
+    document.getElementById("factorial").innerHTML = "Factorial: " + f;
+    document.getElementById("sum").innerHTML = "Sum: " + s;
+    document.getElementById("average").innerHTML = "Average: " + avg;
+}
+</script>
+
+</body>
+</html>
